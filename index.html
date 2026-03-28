@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ömer Okuyucu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+html {
+scroll-behavior: smooth;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Inter',sans-serif;
+background:#0f0f0f;
+color:#eee;
+}
+
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 25px;
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:20px;
+color:#d4af37;
+}
+
+
+nav{
+display:flex;
+gap:20px;
+}
+
+nav a{
+color:#ddd;
+text-decoration:none;
+font-size:14px;
+}
+
+.menu-btn{
+display:none;
+font-size:24px;
+color:#fff;
+cursor:pointer;
+}
+
+
+.mobile-menu{
+display:none;
+flex-direction:column;
+background:#111;
+position:absolute;
+top:60px;
+left:0;
+width:100%;
+padding:20px;
+}
+
+.mobile-menu a{
+padding:10px 0;
+color:#fff;
+text-decoration:none;
+border-bottom:1px solid #222;
+}
+
+
+.hero{
+height:100vh;
+position:relative;
+overflow:hidden;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+background-size:cover;
+background-position:center;
+opacity:0;
+transition:1s;
+}
+
+.slide.active{opacity:1;}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+z-index:2;
+}
+
+.hero-content h1{
+font-family:'Playfair Display',serif;
+font-size:42px;
+}
+
+.hero-content p{
+margin:15px 0;
+color:#ccc;
+}
+
+.btn{
+padding:12px 25px;
+background:#d4af37;
+color:black;
+border-radius:30px;
+text-decoration:none;
+}
+
+
+.section{
+padding:90px 20px;
+max-width:1100px;
+margin:auto;
+text-align:center;
+}
+
+.section h2{
+font-family:'Playfair Display',serif;
+margin-bottom:25px;
+color:#d4af37;
+}
+
+
+.services{
+display:grid;
+grid-template-columns:1fr;
+gap:20px;
+}
+
+.service{
+background:#1a1a1a;
+padding:25px;
+border-radius:10px;
+}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr;
+gap:20px;
+}
+
+.about-box{
+background:#1a1a1a;
+padding:25px;
+border-radius:10px;
+text-align:left;
+}
+
+.about-box h3{
+color:#d4af37;
+margin-bottom:10px;
+}
+
+
+footer{
+background:#000;
+text-align:center;
+padding:20px;
+color:#777;
+}
+
+
+@media(min-width:768px){
+
+.menu-btn{display:none;}
+.mobile-menu{display:none !important;}
+
+nav{
+display:flex;
+}
+
+.services{
+grid-template-columns:repeat(3,1fr);
+}
+
+.about-grid{
+grid-template-columns:1fr 1fr;
+}
+
+.hero-content h1{
+font-size:60px;
+}
+
+}
+
+
+@media(max-width:768px){
+
+nav{
+display:none;
+}
+
+.menu-btn{
+display:block;
+}
+
+}
+
+.whatsapp-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:14px 18px;
+border-radius:50px;
+text-decoration:none;
+font-size:14px;
+font-weight:bold;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+z-index:999;
+transition:0.3s;
+animation:pulse 2s infinite;
+}
+
+.whatsapp-btn2{
+position:fixed;
+bottom:80px; /* biri diğerinin üstüne gelecek şekilde */
+right:20px;
+background:#128C7E;
+color:white;
+padding:14px 18px;
+border-radius:50px;
+text-decoration:none;
+font-size:14px;
+font-weight:bold;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+z-index:999;
+transition:0.3s;
+animation:pulse2 2s infinite;
+}
+
+.whatsapp-btn2:hover{
+transform:scale(1.1);
+}
+
+@keyframes pulse2{
+0%{box-shadow:0 0 0 0 rgba(18,140,126,0.7);}
+70%{box-shadow:0 0 0 15px rgba(18,140,126,0);}
+100%{box-shadow:0 0 0 0 rgba(18,140,126,0);}
+}
+
+.whatsapp-btn:hover{
+transform:scale(1.1);
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7);}
+70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}
+100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Ömer Okuyucu</div>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<nav>
+<a href="#anasayfa">Ana Sayfa</a>
+<a href="#hizmetler">Hizmetler</a>
+<a href="#hakkimizda">Hakkımızda</a>
+<a href="#iletisim">İletişim</a>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+<a href="#anasayfa">Ana Sayfa</a>
+<a href="#hizmetler">Hizmetler</a>
+<a href="#hakkimizda">Hakkımızda</a>
+<a href="#iletisim">İletişim</a>
+</div>
+
+</header>
+
+<section id="anasayfa" class="hero">
+
+<div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a')"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1622286342621-4bd786c2447c')"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1605497788044-5a32c7078486')"></div>
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+<h1>ÖMER OKUYUCU</h1>
+<p>Premium Berber Deneyimi</p>
+<a href="#iletisim" class="btn">Randevu Al</a>
+</div>
+
+</section>
+
+<section id="hizmetler" class="section">
+<h2>Hizmetlerimiz</h2>
+
+<div class="services">
+<div class="service">Saç Kesimi</div>
+<div class="service">Sakal Tasarım</div>
+<div class="service">Fade & Stil</div>
+</div>
+
+</section>
+
+<section id="hakkimizda" class="section">
+<h2>Hakkımızda</h2>
+
+<div class="about-grid">
+
+<div class="about-box">
+<h3>✂️ Vizyonumuz</h3>
+<p>Kişisel bakım ve tarz yönetiminde, yenilikçi teknikler ve yüksek kalite standartlarıyla sektörde öncü, müşterilerin kendilerini özel hissettikleri prestijli berber salonu olmak.</p>
+</div>
+
+<div class="about-box">
+<h3>💈 Misyonumuz</h3>
+<p>Hijyenik ortamda profesyonel hizmet sunarak müşteri memnuniyetini en üst seviyeye çıkarmak.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="iletisim" class="section">
+<h2>İletişim</h2>
+<p>📞 0536 388 68 90</p>
+<p>📍 Kocaeli</p>
+</section>
+
+
+<a href="https://wa.me/905363886890?text=Merhaba%20randevu%20almak%20istiyorum" 
+target="_blank" 
+class="whatsapp-btn">
+💬 WhatsApp (Ömer)
+</a>
+
+
+<a href="https://wa.me/905342081101?text=Merhaba%20randevu%20almak%20istiyorum" 
+target="_blank" 
+class="whatsapp-btn2">
+💬 WhatsApp (Asistan)
+</a>
+<footer>
+© 2017 Ömer Okuyucu
+</footer>
+
+<script>
+
+
+let slides=document.querySelectorAll(".slide");
+let index=0;
+
+setInterval(()=>{
+slides[index].classList.remove("active");
+index=(index+1)%slides.length;
+slides[index].classList.add("active");
+},4000);
+
+
+function toggleMenu(){
+let menu=document.getElementById("mobileMenu");
+menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+}
+
+document.addEventListener('contextmenu', function(e) {
+  e.preventDefault();
+});
+
+
+</script>
+
+</body>
+</html>
+```
